@@ -1,0 +1,25 @@
+# AddUser userId name funds
+AddUser u1 Vinit 5000
+AddUser u2 Neha 1500
+
+# SearchFlight from to departDate paxCount
+# (fixed "22" -> "2 2" typo from the source spec: departDate=2, paxCount=2)
+SearchFlight DEL BLR 2 1
+SearchFlight DEL BLR 2 2
+SearchFlight DEL HYD 2 2
+
+# Book userId, from, to, flightNumber, airline, departDate, fareId, seat1, seat2, ...
+Book u1, DEL, BOM, 111, 6E, 2, F1, 10a, 11c, 20b
+Book u1, DEL, BOM, 211, 6E, 2, F2, 10a, 11c, 20b
+Book u2, DEL, BOM, 141, 6E, 2, F4, 32e
+
+# Bonus: SearchFlight from, to, departDate, paxCount, preferredAirline, sortBy, sortType
+SearchFlight DEL, BLR, 2, 1, AI, PRICE, DESC
+
+# --- Extra scenarios added to demonstrate graceful error handling ---
+# Same seat re-booked by a different user -> seat unavailable
+Book u2, DEL, BOM, 111, 6E, 2, F1, 10a
+# Unknown user -> user not found
+Book u3, DEL, BOM, 111, 6E, 2, F1, 15d
+# Unknown flight number -> flight not found
+Book u1, DEL, BOM, 999, 6E, 2, F1, 1a
